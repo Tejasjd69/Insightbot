@@ -2,7 +2,7 @@
 
 Chat with your PDFs. Upload one or more documents, ask questions in plain English, and get answers grounded in the document text, with page-level sources.
 
-**Live demo:** https://insightbot-3x71.onrender.com
+**Live demo:** https://insightbot-7pruoahcmd2iiyul8rxhve.streamlit.app/
 
 ## Overview
 
@@ -92,7 +92,6 @@ Insightbot/
 ├── .gitignore
 └── .streamlit/
     ├── config.toml         # Theme and upload limit
-    └── secrets.toml.example
 ```
 
 ## Usage
@@ -111,19 +110,6 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-To avoid typing the key each time, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and add your key, or set the `GROQ_API_KEY` environment variable.
-
-## Deploy on Streamlit Community Cloud
-
-1. Push the project to a GitHub repository (do not commit `secrets.toml` or `__pycache__`).
-2. Go to [share.streamlit.io](https://share.streamlit.io), click **New app**, and select your repo, branch and `app.py`.
-3. Under **Advanced settings → Secrets**, add:
-   ```toml
-   GROQ_API_KEY = "gsk_your_key_here"
-   ```
-4. Click **Deploy**. The first build takes a few minutes because it installs PyTorch.
-
-> **Memory tip:** the free tier has about 1 GB of RAM. If the app runs out of memory, add `--extra-index-url https://download.pytorch.org/whl/cpu` as the first line of `requirements.txt` to install the smaller CPU-only PyTorch.
 
 ## Configuration
 
@@ -153,3 +139,5 @@ See the docstring at the top of the script for the `cases.json` format.
 - Tables and multi-column layouts may be extracted poorly.
 - Broad questions such as "summarize the whole document" only see the top-k retrieved chunks.
 - The vector store lives in memory, so documents must be re-uploaded after the app restarts.
+
+- 
